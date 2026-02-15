@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+
+# These source files aren't automatically included
+export DH_GOLANG_INSTALL_EXTRA := extra/
+
+# Don't build the examples and extra packages
+export DH_GOLANG_EXCLUDES := example/
+
+# Disabling tests during build as they require a redis instance.
+# We will test using autopkgtests only.
+override_dh_auto_test:
+
+autopkgtest:
+	dh_auto_test --buildsystem=golang
+
+%:
+	dh $@ --buildsystem=golang --with=golang
