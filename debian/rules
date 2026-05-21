@@ -6,10 +6,6 @@ export DH_GOLANG_INSTALL_EXTRA := extra/
 # Don't install the examples or the upstream-internal custom "go vet"
 # linter binary (internal/customvet); the latter is a development-time
 # tool for go-redis maintainers, not part of the public Go library.
-# Pattern is a Perl regex matched against the full Go import path; the
-# "internal/customvet" main package has no slash after its name, so we
-# omit the trailing slash to also exclude the customvet binary itself
-# (not just its sub-packages).
 export DH_GOLANG_EXCLUDES := example/ internal/customvet
 
 # Disabling tests during build as they require a redis instance.
